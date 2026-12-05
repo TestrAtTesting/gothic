@@ -1,0 +1,117 @@
+[gd_scene format=4 uid="uid://dkt4v4i47vn6j"]
+
+[ext_resource type="Texture2D" uid="uid://b48fafwpeo2jt" path="res://icon.svg" id="1_20kwy"]
+[ext_resource type="Script" uid="uid://cpf74ncfcvicx" path="res://scenes/prototype.gd" id="1_nhfup"]
+[ext_resource type="PackedScene" uid="uid://bskbb5j3ah0af" path="res://entities/player.tscn" id="2_nhfup"]
+[ext_resource type="PackedScene" uid="uid://bb887glqujmy7" path="res://ledgeBlock.tscn" id="3_e38b3"]
+[ext_resource type="PackedScene" uid="uid://3e22xhwtknva" path="res://physical_object.tscn" id="4_sdrrl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sdrrl"]
+texture = ExtResource("1_20kwy")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, -32, 32, 32)
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/linear_velocity = Vector2(0, 1000)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jmxw3"]
+resource_name = "ledgeBlock"
+scenes/1/scene = ExtResource("3_e38b3")
+
+[sub_resource type="TileSet" id="TileSet_e38b3"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_sdrrl")
+sources/1 = SubResource("TileSetScenesCollectionSource_jmxw3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdrrl"]
+size = Vector2(324, 65)
+
+[node name="Node2D" type="Node2D" unique_id=1362905780]
+script = ExtResource("1_nhfup")
+
+[node name="TileMapLayerBackground" type="TileMapLayer" parent="." unique_id=379902237]
+
+[node name="TileMapLayerPhysical" type="TileMapLayer" parent="." unique_id=609516923]
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAANAAIAAAAAAAEAAAAOAAMAAAAAAAEAAAAPAAQAAAAAAAEAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAUAAUAAAAAAAAAAAAVAAUAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAUAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAIAAAAAAAAAAAAXAAMAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAUAAAAAAAAAAAAYAAUAAAAAAAAAAAAYAAQAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAIAAAAAAAAAAAAYAAEAAAAAAAAAAAAZAAUAAAAAAAAAAAAaAAUAAAAAAAAAAAAbAAUAAAAAAAAAAAAcAAUAAAAAAAAAAAAdAAUAAAAAAAAAAAAjAAUAAAAAAAAAAAAkAAUAAAAAAAAAAAAlAAUAAAAAAAAAAAAmAAUAAAAAAAAAAAAnAAUAAAAAAAAAAAAoAAUAAAAAAAAAAAApAAUAAAAAAAAAAAAqAAUAAAAAAAAAAAAFAP//AQAAAAAAAQA=")
+tile_set = SubResource("TileSet_e38b3")
+
+[node name="TileMapLayerFront" type="TileMapLayer" parent="." unique_id=1624503755]
+
+[node name="CharacterBody2D" parent="." unique_id=1404872789 instance=ExtResource("2_nhfup")]
+position = Vector2(156, 66)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=736481551]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1577780832]
+position = Vector2(2080, 412.5)
+shape = SubResource("RectangleShape2D_sdrrl")
+
+[node name="RigidBody2D" parent="." unique_id=629687099 instance=ExtResource("4_sdrrl")]
+position = Vector2(474, -40)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

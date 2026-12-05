@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://3e22xhwtknva"]
+
+[ext_resource type="Script" uid="uid://b5gavwudsg753" path="res://physical_object.gd" id="1_dq03e"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=629687099]
+freeze = true
+script = ExtResource("1_dq03e")
+grabbed = null
