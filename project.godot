@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 project/assembly_name="gothic"
 
+[global_group]
+
+door=""
+
 [input]
 
 jump={

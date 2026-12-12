@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://brrjcy2dpejl3"]
+
+[ext_resource type="Texture2D" uid="uid://u3b8cdom6lta" path="res://scenes/Sprite-0001.png" id="1_hpvv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
+size = Vector2(64, 125)
+
+[node name="Door" type="Area2D" unique_id=426447058]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689643845]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_uvdjg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246253783]
+texture_filter = 1
+position = Vector2(0, -32)
+texture = ExtResource("1_hpvv5")
+region_enabled = true
+region_rect = Rect2(320, 0, 64, 128)

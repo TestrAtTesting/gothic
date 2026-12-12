@@ -1,11 +1,120 @@
 [gd_scene format=3 uid="uid://bskbb5j3ah0af"]
 
 [ext_resource type="Script" uid="uid://brrat31dy4524" path="res://scripts/player.gd" id="1_b0kkn"]
-[ext_resource type="Texture2D" uid="uid://b48fafwpeo2jt" path="res://icon.svg" id="2_e4p34"]
-[ext_resource type="Script" uid="uid://b622iirq01kxw" path="res://entities/player_animation_tree.gd" id="3_e4p34"]
+[ext_resource type="Texture2D" uid="uid://dwxslstsf24pt" path="res://scenes/Spritesheet.png" id="2_e4p34"]
+[ext_resource type="Texture2D" uid="uid://cch5uco2oi5fc" path="res://scenes/Sprite-0001.png" id="2_qly61"]
+[ext_resource type="Script" uid="uid://b622iirq01kxw" path="res://scripts/player_animation_tree.gd" id="3_e4p34"]
+[ext_resource type="Shader" uid="uid://hlucibdjvafv" path="res://entities/inventory.gdshader" id="4_rfe5m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qly61"]
+atlas = ExtResource("2_qly61")
+region = Rect2(0, 192, 256, 64)
 
 [sub_resource type="Animation" id="Animation_e4p34"]
 resource_name = "LandAir"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(3, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_rfe5m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_ef06p"]
+resource_name = "climb"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(6, 2), Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_tjdhl"]
+resource_name = "fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_x08pd"]
+resource_name = "hang_ledge"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(5, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_dchgp"]
+resource_name = "hang_line"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(6, 4)]
+}
+
+[sub_resource type="Animation" id="Animation_kdgjc"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_qly61"]
 resource_name = "inventory"
@@ -13,39 +122,133 @@ resource_name = "inventory"
 [sub_resource type="Animation" id="Animation_qsoyl"]
 resource_name = "inventory_out"
 
+[sub_resource type="Animation" id="Animation_q0i8f"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(1, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_0i614"]
+resource_name = "move_line"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2i(6, 4), Vector2i(0, 5), Vector2i(1, 5)]
+}
+
 [sub_resource type="Animation" id="Animation_6nm46"]
 resource_name = "run"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(4, 3), Vector2i(0, 4)]
+}
 
 [sub_resource type="Animation" id="Animation_i623q"]
 resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(0, 1), Vector2i(1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ef06p"]
 _data = {
 &"LandAir": SubResource("Animation_e4p34"),
+&"RESET": SubResource("Animation_rfe5m"),
+&"climb": SubResource("Animation_ef06p"),
+&"fall": SubResource("Animation_tjdhl"),
+&"hang_ledge": SubResource("Animation_x08pd"),
+&"hang_line": SubResource("Animation_dchgp"),
+&"idle": SubResource("Animation_kdgjc"),
 &"inventory_in": SubResource("Animation_qly61"),
 &"inventory_out": SubResource("Animation_qsoyl"),
+&"jump": SubResource("Animation_q0i8f"),
+&"move_line": SubResource("Animation_0i614"),
 &"run": SubResource("Animation_6nm46"),
 &"walk": SubResource("Animation_i623q")
 }
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_rfe5m"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e4p34"]
+animation = &"fall"
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qly61"]
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_rfe5m"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_e4p34")
+blend_point_0/pos = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oprnr"]
+animation = &"idle"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qsoyl"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_oprnr")
+blend_point_0/pos = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rfe5m"]
+animation = &"jump"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_6nm46"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_rfe5m")
+blend_point_0/pos = 0.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tjdhl"]
 animation = &"LandAir"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8rie4"]
+animation = &"run"
+
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_i623q"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_8rie4")
+blend_point_0/pos = 0.0
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ef06p"]
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_tjdhl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dp3pk"]
+animation = &"walk"
 
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_x08pd"]
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_tjdhl"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_dp3pk")
+blend_point_0/pos = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qly61"]
+animation = &"hang_ledge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qsoyl"]
+animation = &"hang_line"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x08pd"]
 animation = &"inventory_in"
@@ -53,91 +256,110 @@ animation = &"inventory_in"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dchgp"]
 animation = &"inventory_out"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6nm46"]
+animation = &"move_line"
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dchgp"]
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kdgjc"]
 advance_mode = 2
-advance_expression = "jump"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q0i8f"]
-advance_mode = 2
-advance_expression = "walk"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0i614"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oprnr"]
-advance_mode = 2
-advance_expression = "walk && run"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8rie4"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dp3pk"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cgp7q"]
-advance_mode = 2
-advance_expression = "owner.velocity.y > 0.0"
+advance_expression = "state == State.JUMP"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1n8aq"]
 advance_mode = 2
+advance_expression = "state == State.INVENTORY"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_28s6d"]
 advance_mode = 2
-advance_expression = "!inventory"
+advance_expression = "state == State.IDLE"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cicqb"]
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hj0ki"]
 advance_mode = 2
-advance_expression = "owner.on_floor()"
+advance_expression = "state == State.LAND"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fruft"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_slxql"]
-advance_mode = 2
-advance_expression = "!walk"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_evlff"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7db53"]
 advance_mode = 2
-advance_expression = "!walk && !run"
+advance_expression = "state == State.IDLE"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_plaij"]
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ib8tg"]
 advance_mode = 2
-advance_expression = "!run"
+advance_expression = "state == State.WALK"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rcwxb"]
 advance_mode = 2
-advance_expression = "run"
+advance_expression = "state == State.RUN"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d2i2q"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e4p34"]
 advance_mode = 2
-advance_expression = "inventory"
+advance_expression = "state == State.WALK"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mdqif"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rfe5m"]
 advance_mode = 2
-advance_expression = "inventory"
+advance_expression = "state == State.IDLE"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qly61"]
+advance_mode = 2
+advance_expression = "state == State.JUMP"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qsoyl"]
+advance_mode = 2
+advance_expression = "state == State.FALL"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6nm46"]
+advance_mode = 2
+advance_expression = "state == State.JUMP"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i623q"]
+advance_mode = 2
+advance_expression = "state == State.FALL"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ef06p"]
+advance_mode = 2
+advance_expression = "velocity.x != 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tjdhl"]
+advance_mode = 2
+advance_expression = "velocity.x == 0.0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x08pd"]
+advance_mode = 2
+advance_expression = "state == State.LEDGE_LINE"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q0i8f"]
+advance_mode = 2
+advance_expression = "state == State.JUMP"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0i614"]
+advance_mode = 2
+advance_expression = "state == State.FALL
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oprnr"]
+advance_mode = 2
+advance_expression = "state == State.LEDGE_LINE"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8rie4"]
+advance_mode = 2
+advance_expression = "state == State.FALL"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1n8aq"]
 states/AirFall/node = SubResource("AnimationNodeBlendSpace1D_rfe5m")
 states/AirFall/position = Vector2(662.4656, -131.77457)
-states/AirMid/node = SubResource("AnimationNodeBlendSpace1D_qly61")
-states/AirMid/position = Vector2(460.9786, -132.25926)
 states/End/position = Vector2(1010.6667, 69.333336)
 states/Idle/node = SubResource("AnimationNodeBlendSpace1D_qsoyl")
 states/Idle/position = Vector2(460.96298, 83.25926)
 states/JumpInit/node = SubResource("AnimationNodeBlendSpace1D_6nm46")
-states/JumpInit/position = Vector2(463.5144, -24.88889)
+states/JumpInit/position = Vector2(482.0144, -30.88889)
 states/LandAir/node = SubResource("AnimationNodeAnimation_tjdhl")
 states/LandAir/position = Vector2(660.88837, -25.541145)
 states/Run/node = SubResource("AnimationNodeBlendSpace1D_i623q")
@@ -147,17 +369,24 @@ states/RunInit/position = Vector2(654.48267, 174.70908)
 states/Start/position = Vector2(204, 81.77778)
 states/Walk/node = SubResource("AnimationNodeBlendSpace1D_tjdhl")
 states/Walk/position = Vector2(842, 86.00275)
-states/WalkInit/node = SubResource("AnimationNodeBlendSpace1D_x08pd")
-states/WalkInit/position = Vector2(654, 82.39415)
+states/hang_ledge/node = SubResource("AnimationNodeAnimation_qly61")
+states/hang_ledge/position = Vector2(944.258, -147.2981)
+states/hang_line/node = SubResource("AnimationNodeAnimation_qsoyl")
+states/hang_line/position = Vector2(944.258, -45.798096)
 states/inventory_in/node = SubResource("AnimationNodeAnimation_x08pd")
 states/inventory_in/position = Vector2(341.8889, 173.54446)
 states/inventory_out/node = SubResource("AnimationNodeAnimation_dchgp")
 states/inventory_out/position = Vector2(460.73663, 260.77777)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_dchgp"), "Idle", "JumpInit", SubResource("AnimationNodeStateMachineTransition_kdgjc"), "Idle", "WalkInit", SubResource("AnimationNodeStateMachineTransition_q0i8f"), "WalkInit", "Walk", SubResource("AnimationNodeStateMachineTransition_0i614"), "Idle", "RunInit", SubResource("AnimationNodeStateMachineTransition_oprnr"), "RunInit", "Run", SubResource("AnimationNodeStateMachineTransition_8rie4"), "JumpInit", "AirMid", SubResource("AnimationNodeStateMachineTransition_dp3pk"), "AirMid", "AirFall", SubResource("AnimationNodeStateMachineTransition_cgp7q"), "Idle", "inventory_in", SubResource("AnimationNodeStateMachineTransition_1n8aq"), "inventory_in", "inventory_out", SubResource("AnimationNodeStateMachineTransition_28s6d"), "inventory_out", "Idle", SubResource("AnimationNodeStateMachineTransition_cicqb"), "AirFall", "LandAir", SubResource("AnimationNodeStateMachineTransition_hj0ki"), "LandAir", "Idle", SubResource("AnimationNodeStateMachineTransition_fruft"), "Walk", "WalkInit", SubResource("AnimationNodeStateMachineTransition_slxql"), "WalkInit", "Idle", SubResource("AnimationNodeStateMachineTransition_evlff"), "Run", "RunInit", SubResource("AnimationNodeStateMachineTransition_7db53"), "RunInit", "Idle", SubResource("AnimationNodeStateMachineTransition_plaij"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_ib8tg"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_rcwxb"), "Walk", "inventory_out", SubResource("AnimationNodeStateMachineTransition_d2i2q"), "Run", "inventory_out", SubResource("AnimationNodeStateMachineTransition_mdqif")]
-graph_offset = Vector2(7, 56.38147)
+states/move_line/node = SubResource("AnimationNodeAnimation_6nm46")
+states/move_line/position = Vector2(1100.258, -46.298096)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_dchgp"), "Idle", "JumpInit", SubResource("AnimationNodeStateMachineTransition_kdgjc"), "Idle", "inventory_in", SubResource("AnimationNodeStateMachineTransition_1n8aq"), "inventory_in", "inventory_out", SubResource("AnimationNodeStateMachineTransition_28s6d"), "inventory_out", "Idle", SubResource("AnimationNodeStateMachineTransition_cicqb"), "AirFall", "LandAir", SubResource("AnimationNodeStateMachineTransition_hj0ki"), "LandAir", "Idle", SubResource("AnimationNodeStateMachineTransition_fruft"), "Run", "RunInit", SubResource("AnimationNodeStateMachineTransition_7db53"), "RunInit", "Idle", SubResource("AnimationNodeStateMachineTransition_plaij"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_ib8tg"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_rcwxb"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_e4p34"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_rfe5m"), "Walk", "JumpInit", SubResource("AnimationNodeStateMachineTransition_qly61"), "Walk", "AirFall", SubResource("AnimationNodeStateMachineTransition_qsoyl"), "Run", "JumpInit", SubResource("AnimationNodeStateMachineTransition_6nm46"), "Run", "AirFall", SubResource("AnimationNodeStateMachineTransition_i623q"), "hang_line", "move_line", SubResource("AnimationNodeStateMachineTransition_ef06p"), "move_line", "hang_line", SubResource("AnimationNodeStateMachineTransition_tjdhl"), "JumpInit", "hang_line", SubResource("AnimationNodeStateMachineTransition_x08pd"), "hang_line", "JumpInit", SubResource("AnimationNodeStateMachineTransition_q0i8f"), "JumpInit", "AirFall", SubResource("AnimationNodeStateMachineTransition_0i614"), "AirFall", "hang_line", SubResource("AnimationNodeStateMachineTransition_oprnr"), "hang_line", "AirFall", SubResource("AnimationNodeStateMachineTransition_8rie4")]
+graph_offset = Vector2(45.258007, -188.99644)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0kkn"]
-size = Vector2(128, 128)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_e4p34"]
+points = PackedVector2Array(32, -64, -32, -64, -32, 32, 0, 64, 32, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qly61"]
+shader = ExtResource("4_rfe5m")
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_e4p34"]
 
@@ -170,28 +399,33 @@ size = Vector2(128, 128)
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6nm46"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e4p34"]
-size = Vector2(128, 131)
+size = Vector2(128, 128)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1404872789]
 script = ExtResource("1_b0kkn")
+item_icons = SubResource("AtlasTexture_qly61")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1138626192]
+position = Vector2(12.27, -15.845)
+scale = Vector2(2, 2)
 texture = ExtResource("2_e4p34")
+hframes = 7
+vframes = 6
+frame = 24
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1117761184]
 libraries/ = SubResource("AnimationLibrary_ef06p")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=375828233]
 tree_root = SubResource("AnimationNodeStateMachine_1n8aq")
+advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/AirFall/blend_position = 0.0
-parameters/AirMid/blend_position = 0.0
 parameters/Idle/blend_position = 0.0
 parameters/JumpInit/blend_position = 0.0
 parameters/Run/blend_position = 0.0
 parameters/RunInit/blend_position = 0.0
 parameters/Walk/blend_position = 0.0
-parameters/WalkInit/blend_position = 0.0
 script = ExtResource("3_e4p34")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1999105180]
@@ -202,10 +436,11 @@ position_smoothing_speed = 2.0
 editor_draw_limits = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1154173963]
-shape = SubResource("RectangleShape2D_b0kkn")
+shape = SubResource("ConvexPolygonShape2D_e4p34")
 
 [node name="InventoryUI" type="SubViewportContainer" parent="." unique_id=535919107]
 visible = false
+material = SubResource("ShaderMaterial_qly61")
 offset_left = -84.91
 offset_top = -125.0
 offset_right = -44.910004
@@ -216,55 +451,39 @@ handle_input_locally = false
 size = Vector2i(164, 50)
 render_target_update_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="InventoryUI/SubViewport" unique_id=1067217894]
-offset_left = -66.175
-offset_top = 1.785
-offset_right = -26.175018
-offset_bottom = 41.784985
+[node name="TextureRect" type="Sprite2D" parent="InventoryUI/SubViewport" unique_id=121889837]
 texture = SubResource("PlaceholderTexture2D_e4p34")
 
-[node name="TextureRect2" type="TextureRect" parent="InventoryUI/SubViewport" unique_id=561255874]
-offset_left = 0.125
-offset_top = 1.785
-offset_right = 40.12497
-offset_bottom = 41.784985
+[node name="TextureRect2" type="Sprite2D" parent="InventoryUI/SubViewport" unique_id=2065085003]
 texture = SubResource("PlaceholderTexture2D_rfe5m")
 
-[node name="TextureRect3" type="TextureRect" parent="InventoryUI/SubViewport" unique_id=453696934]
-offset_left = 63.665
-offset_top = 1.785
-offset_right = 103.66498
-offset_bottom = 41.784985
+[node name="TextureRect3" type="Sprite2D" parent="InventoryUI/SubViewport" unique_id=320864393]
 texture = SubResource("PlaceholderTexture2D_qly61")
 
-[node name="TextureRect4" type="TextureRect" parent="InventoryUI/SubViewport" unique_id=2020121589]
-offset_left = 128.15
-offset_top = 1.785
-offset_right = 168.14992
-offset_bottom = 41.784985
+[node name="TextureRect4" type="Sprite2D" parent="InventoryUI/SubViewport" unique_id=1863040481]
 texture = SubResource("PlaceholderTexture2D_qsoyl")
 
-[node name="TextureRect5" type="TextureRect" parent="InventoryUI/SubViewport" unique_id=1419271253]
-offset_left = 196.615
-offset_top = 1.785
-offset_right = 236.61502
-offset_bottom = 41.784985
+[node name="TextureRect5" type="Sprite2D" parent="InventoryUI/SubViewport" unique_id=1111802403]
 texture = SubResource("PlaceholderTexture2D_6nm46")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1008964604]
-collision_layer = 3
-collision_mask = 3
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=653147338]
+position = Vector2(32, -96)
+target_position = Vector2(30, 151)
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1677426529]
-position = Vector2(64, 0)
-shape = SubResource("RectangleShape2D_e4p34")
-
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1547914096]
-target_position = Vector2(0, 150)
-
-[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=653147338]
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=99288089]
+target_position = Vector2(0, 72)
 
 [node name="Timer" type="Timer" parent="." unique_id=1863258941]
+one_shot = true
+autostart = true
 
+[node name="Area2D" type="Area2D" parent="." unique_id=740329910]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1982585647]
+shape = SubResource("RectangleShape2D_e4p34")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

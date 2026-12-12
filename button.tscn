@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dflij6ebkkjlx"]
+
+[ext_resource type="Script" uid="uid://ccbo1jrl3e2tp" path="res://button.gd" id="1_r04n3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4tde"]
+
+[node name="Button" type="Node2D" unique_id=541607711]
+script = ExtResource("1_r04n3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1195545028]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1576425497]
+shape = SubResource("RectangleShape2D_n4tde")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
