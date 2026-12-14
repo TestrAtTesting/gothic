@@ -36,7 +36,6 @@ enum Ledge{
 	LEDGE_UNCLIMB
 }
 
-
 @onready var climb_raycast = $RayCast2D
 @onready var ground_raycast = $RayCast2D2
 @onready var pointer = owner.get_node("VirtualPointer")
@@ -55,8 +54,8 @@ var inventory: Array = []
 var selected:= 0
 
 func _physics_process(delta: float) -> void:
-	print(velocity.y, state as State)
-	match state:
+	print(state)
+	match state:	
 		State.IDLE:
 			control_idle()
 		State.WALK:
@@ -87,11 +86,6 @@ func _physics_process(delta: float) -> void:
 			control_physical()
 	
 	move_and_slide()
-
-
-## TODO: Make mouse physics state
-## TODO: Make transitions to ledge states
-## TODO: Make use of action timer by setting false and time when action is used
 
 
 func control_idle() -> void:	
@@ -271,12 +265,14 @@ func control_ledge_block() -> void:
 		match direction:
 			Vector2.UP:
 				var tween = get_tree().create_tween()
+				jump_pressed = true
 				await tween.tween_property(
 					self,
 					"global_position",
-					Vector2(64 * -jump_direction, -100) + global_position,
+					Vector2(64 * -jump_direction, -140) + global_position,
 					0.75
 				).set_ease(Tween.EASE_IN_OUT).finished
+				jump_pressed = false
 				state = State.IDLE
 			Vector2.DOWN:
 				state = State.FALL
@@ -300,10 +296,12 @@ func control_ledge_block_unclimb() -> void:
 				state = State.FALL
 			Vector2.RIGHT:
 				if jump_direction == 1:
+					jump_pressed = true
 					velocity = Vector2(speed*2, -300)
 					state = State.JUMP
 			Vector2.LEFT:
 				if jump_direction == -1:
+					jump_pressed = true
 					velocity = Vector2(-speed*2, -300)##check sides for availability
 					state = State.JUMP
 
@@ -484,7 +482,6 @@ func ledge_behavior():
 				velocity = Vector2.ZERO
 				var tile_global: Vector2 = owner.tilemap.to_global(owner.tilemap.map_to_local(cell))
 				jump_direction = tile.get_custom_data("side").x
-				
 				destination = tile_global - Vector2(20 * -jump_direction, -25)
 				state = State.LEDGE_BLOCK
 			Ledge.LEDGE_UNCLIMB:
@@ -495,8 +492,7 @@ func ledge_behavior():
 				state = State.LEDGE_BLOCK_UNCLIMB
 			Ledge.LINE:
 				velocity = Vector2.ZERO
-				print(velocity.normalized().x)
-				destination = climb_raycast.get_collision_point() - Vector2(90 * look_direction, -64)
+				destination = climb_raycast.get_collision_point() - Vector2(90 * look_direction, -64) + Vector2(velocity.x*0.5, 0)
 				action_timer.wait_time = 1.0
 				state = State.LEDGE_LINE
 			Ledge.LADDER:

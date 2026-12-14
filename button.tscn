@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dflij6ebkkjlx"]
 
 [ext_resource type="Script" uid="uid://ccbo1jrl3e2tp" path="res://button.gd" id="1_r04n3"]
+[ext_resource type="Texture2D" uid="uid://b48fafwpeo2jt" path="res://icon.svg" id="2_n4tde"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n4tde"]
+size = Vector2(66, 20)
 
 [node name="Button" type="Node2D" unique_id=541607711]
 script = ExtResource("1_r04n3")
@@ -12,6 +14,12 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1576425497]
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_n4tde")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1530302230]
+scale = Vector2(0.5, 0.140625)
+texture = ExtResource("2_n4tde")
+offset = Vector2(0, -50)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

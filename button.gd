@@ -9,4 +9,6 @@ func _ready() -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	emit_signal("collided")
+	print(true)
+	scale.y = 0.2
 	##change texture

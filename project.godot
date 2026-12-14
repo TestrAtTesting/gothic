@@ -13,7 +13,12 @@ config_version=5
 config/name="gothic"
 run/main_scene="uid://dkt4v4i47vn6j"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+run/max_fps=30
 config/icon="res://icon.svg"
+
+[display]
+
+window/vsync/vsync_mode=0
 
 [dotnet]
 

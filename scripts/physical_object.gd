@@ -11,13 +11,23 @@ var velocity_buffer := []
 
 func _init(spawn_position: Vector2 = Vector2.ZERO) -> void:
 	var collision = CollisionShape2D.new()
+	var collision2 = CollisionShape2D.new()
 	var shape = RectangleShape2D.new()
+	var shape2 = RectangleShape2D.new()
 	var sprite = Sprite2D.new()
+	var area = Area2D.new()
 	
+	contact_monitor = true
 	shape.size = Vector2(50, 50)
+	shape2.size = Vector2(50, 50)
 	sprite.texture = load("res://icon.svg")
 	sprite.scale *= 0.39
 	collision.shape = shape
+	collision2.shape = shape2
+	area.set_collision_layer_value(4, true)
+	area.set_collision_mask_value(4, true)
+	
+	area.add_child(collision2)
 	
 	set_collision_layer_value(3, true)
 	set_collision_layer_value(1, false)
@@ -26,6 +36,8 @@ func _init(spawn_position: Vector2 = Vector2.ZERO) -> void:
 	
 	add_child(collision)
 	add_child(sprite)
+	add_child(area)
+	
 	
 	gravity_scale = 0
 	lock_rotation = true

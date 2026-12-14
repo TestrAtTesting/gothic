@@ -17,3 +17,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	area.owner.global_position = Vector2.ZERO
 	area.owner.velocity = Vector2.ZERO
 	print(1)
+
+
+func _on_button_collided() -> void:
+	tilemap.set_cell(Vector2(103, -22), -1, Vector2(1,1))
+	tilemap.set_cell(Vector2(103, -21), -1, Vector2(1,1))
+	tilemap.set_cell(Vector2(103, -20), -1, Vector2(1,1))
+	tilemap.set_cell(Vector2(103, -19), -1, Vector2(1,1))
