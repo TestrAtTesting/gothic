@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cypk7pwd48uoh"]
+
+[ext_resource type="Script" uid="uid://b0unigwxckpel" path="res://scenes/intro.gd" id="1_ioskq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sjfbp"]
+
+[node name="Intro" type="Node2D" unique_id=2098153807]
+script = ExtResource("1_ioskq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1488983672]
+offset_right = 1296.0
+offset_bottom = 792.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1487967443]
+offset_left = 368.0
+offset_top = 152.0
+offset_right = 771.0
+offset_bottom = 487.0
+text = "Ходьба - A/D.
+Прыжок - Пробел
+Разгон - удержание Shift
+Захват за уступ/Лестницу - E
+Направление прыжка с уступа управляется WASD. 
+Если вы держитесь за успуп, то забраться можно через прыжок+W.
+Упасть - прыжок+S
+
+Диагональные направления не работают.
+Функционал инвентаря и подбора предметов пока не реализован, потому тестированию не подлежит
+
+Нажмите Enter, чтобы продолжить.
+"
+label_settings = SubResource("LabelSettings_sjfbp")
+horizontal_alignment = 1
+autowrap_mode = 2

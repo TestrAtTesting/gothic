@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://wlsh2l62w3ak"]
+
+[ext_resource type="Script" uid="uid://b53nsfjit3xkb" path="res://scenes/end.gd" id="1_mwn6m"]
+
+[node name="End" type="Node2D" unique_id=1691543246]
+script = ExtResource("1_mwn6m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=32688002]
+offset_right = 1317.0
+offset_bottom = 777.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1361816513]
+offset_left = 502.0
+offset_top = 309.0
+offset_right = 649.0
+offset_bottom = 332.0
+text = "Thanks for playing."

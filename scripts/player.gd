@@ -4,6 +4,7 @@ class_name Player
 
 @export var speed := 150.0
 @export var jump_velocity := 300.0
+@export var jump_velocity_ledge := Vector2(300.0, -300.0)
 @export var jump_velocity_x_delta := 7.5
 @export var jump_acceleration_speed := 2.0
 @export var jump_acceleration_max := 600.0
@@ -38,11 +39,14 @@ enum Ledge{
 
 @onready var climb_raycast = $RayCast2D
 @onready var ground_raycast = $RayCast2D2
-@onready var pointer = owner.get_node("VirtualPointer")
+@onready var wall_raycast = $RayCast2D3
+@onready var line_raycast = $RayCast2D4
+@onready var pointer = get_node("VirtualPointer")
 @onready var action_timer = $Timer
 @onready var interaction_collider = $Area2D
 @onready var ui = $InventoryUI/SubViewport
 @onready var sprite = $Sprite2D
+@onready var area = $Area2D
 
 var state:= State.IDLE
 var jump_pressed := false
@@ -54,31 +58,78 @@ var inventory: Array = []
 var selected:= 0
 
 func _physics_process(delta: float) -> void:
-	print(state)
-	match state:	
+	match state:
 		State.IDLE:
 			control_idle()
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 		State.WALK:
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 			control_walk()
 		State.WALK_STAIRS:
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 			control_walk_stairs()
 		State.RUN:
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 			control_run()
 		State.RUN_STAIRS:
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 			control_run_stairs()
 		State.JUMP:
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 			control_jump(delta)
 		State.FALL:
 			control_fall(delta)
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 		State.LAND:
 			control_land()
+			set_collision_mask_value(1, true)
+			set_collision_layer_value(1, true)
+			set_collision_mask_value(4, false)
+			set_collision_layer_value(4, false)
 		State.LEDGE_BLOCK:
+			set_collision_mask_value(1, false)
+			set_collision_layer_value(1, false)
+			set_collision_mask_value(4, true)
+			set_collision_layer_value(4, true)
 			control_ledge_block()
 		State.LEDGE_BLOCK_UNCLIMB:
+			set_collision_mask_value(1, false)
+			set_collision_layer_value(1, false)
+			set_collision_mask_value(4, true)
+			set_collision_layer_value(4, true)
 			control_ledge_block_unclimb()
 		State.LEDGE_LINE:
+			set_collision_mask_value(1, false)
+			set_collision_layer_value(1, false)
+			set_collision_mask_value(4, true)
+			set_collision_layer_value(4, true)
 			control_ledge_line()
 		State.LEDGE_LADDER:
+			set_collision_mask_value(1, false)
+			set_collision_layer_value(1, false)
+			set_collision_mask_value(4, true)
+			set_collision_layer_value(4, true)
 			control_ledge_ladder()
 		State.INVENTORY:
 			control_inventory()
@@ -117,24 +168,14 @@ func control_idle() -> void:
 
 
 func control_walk() -> void:
-	
 	var direction := Input.get_axis("left", "right")
-	var tile = owner.tilemap.get_cell_tile_data(owner.tilemap.local_to_map(owner.tilemap.to_local(ground_raycast.get_collision_point())))
 	
 	velocity.x = lerp(velocity.x, direction * speed, 0.1)
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-		look_direction = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
-		look_direction = -1
+	apply_facing()
 	
-	if ground_raycast.is_colliding() and tile != null:
+	if ground_raycast.is_colliding():
+		var tile = owner.tilemap.get_cell_tile_data(get_tile_location(ground_raycast))
 		if tile.get_custom_data("type") == 3:
 			jump_direction = tile.get_custom_data("side").x
 			print(jump_direction)
@@ -153,31 +194,22 @@ func control_walk() -> void:
 	if !(Input.is_action_pressed("left") || Input.is_action_pressed("right")):
 		state = State.IDLE
 		return
-	if !ground_raycast.is_colliding():
+	if !is_on_floor():
 		state = State.FALL
 
 
 func control_run() -> void:
 	var direction := Input.get_axis("left", "right")
-	var tile = owner.tilemap.get_cell_tile_data(owner.tilemap.local_to_map(owner.tilemap.to_local(ground_raycast.get_collision_point())))
 	
 	velocity.x = lerp(velocity.x, direction * speed * 4, 0.015)
 	
 	if ground_raycast.is_colliding():
+		var tile = owner.tilemap.get_cell_tile_data(get_tile_location(ground_raycast))
 		if tile.get_custom_data("type") == 3:
 			jump_direction = tile.get_custom_data("side").x
 			state = State.WALK_STAIRS
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-		look_direction = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
-		look_direction = -1
+	apply_facing()
 	
 	if Input.is_action_pressed("jump"):
 		jump_pressed = true
@@ -192,7 +224,7 @@ func control_run() -> void:
 	if !(Input.is_action_pressed("left") || Input.is_action_pressed("right")):
 		state = State.IDLE
 		return
-	if !ground_raycast.is_colliding():
+	if !is_on_floor():
 		state = State.FALL
 
 
@@ -202,16 +234,7 @@ func control_jump(delta: float) -> void:
 	velocity.x += direction
 	velocity.y += get_gravity().y * delta
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-		look_direction = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
-		look_direction = -1
+	apply_facing()
 	
 	if jump_pressed:
 		velocity.y -= 7.5
@@ -233,16 +256,7 @@ func control_fall(delta: float) -> void:
 	velocity.x += direction
 	velocity.y += get_gravity().y * delta
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-		look_direction = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
-		look_direction = -1
+	apply_facing()
 	
 	if Input.is_action_pressed("interact"):
 		ledge_behavior()
@@ -278,11 +292,11 @@ func control_ledge_block() -> void:
 				state = State.FALL
 			Vector2.RIGHT:
 				if jump_direction == 1:
-					velocity = Vector2(speed*2, -300)
+					velocity = jump_velocity_ledge
 					state = State.JUMP
 			Vector2.LEFT:
 				if jump_direction == -1:
-					velocity = Vector2(-speed*2, -300)##check sides for availability
+					velocity = jump_velocity_ledge * Vector2(-1, 1)
 					state = State.JUMP
 
 
@@ -297,28 +311,19 @@ func control_ledge_block_unclimb() -> void:
 			Vector2.RIGHT:
 				if jump_direction == 1:
 					jump_pressed = true
-					velocity = Vector2(speed*2, -300)
+					velocity = jump_velocity_ledge
 					state = State.JUMP
 			Vector2.LEFT:
 				if jump_direction == -1:
 					jump_pressed = true
-					velocity = Vector2(-speed*2, -300)##check sides for availability
+					velocity = jump_velocity_ledge * Vector2(-1, 1)
 					state = State.JUMP
 
 
 func control_ledge_line() -> void:
 	var direction = Input.get_vector("left", "right", "up", "down")
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-		look_direction = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
-		look_direction = -1
+	apply_facing()
 	
 	match direction:
 		Vector2.RIGHT:
@@ -337,29 +342,30 @@ func control_ledge_line() -> void:
 
 func control_ledge_ladder() -> void:
 	var direction = Input.get_vector("left", "right", "up", "down")
-	var destination: Vector2
-	match direction:
-		Vector2.UP:
-			destination = global_position + Vector2.UP * 64
-		Vector2.DOWN:
-			destination = global_position + Vector2.DOWN * 64
-		Vector2.LEFT:
-			if Input.is_action_just_pressed("jump"):
-				velocity = Vector2(-speed*2, jump_velocity)
-				state = State.JUMP
-		Vector2.RIGHT:
-			if Input.is_action_just_pressed("jump"):
-				velocity = Vector2(speed*2, jump_velocity)
-				state = State.JUMP
-	if action_available and destination != Vector2.ZERO:
-		action_available = false
-		var tween = get_tree().create_tween()
-		tween.tween_property(
-			self,
-			"global_position",
-			destination,
-			0.75
-		).set_ease(Tween.EASE_IN_OUT)
+	if direction:
+		match direction:
+			Vector2.UP:
+				velocity.y = -speed
+			Vector2.DOWN:
+				velocity.y = speed
+			Vector2.LEFT:
+				if Input.is_action_just_pressed("jump"):
+					velocity = jump_velocity_ledge * Vector2(-1, 1)# * Vector2.LEFT
+					set_collision_mask_value(1, true)
+					set_collision_layer_value(1, true)
+					set_collision_mask_value(4, false)
+					set_collision_layer_value(4, false)
+					state = State.JUMP
+			Vector2.RIGHT:
+				if Input.is_action_just_pressed("jump"):
+					set_collision_mask_value(1, true)
+					set_collision_layer_value(1, true)
+					set_collision_mask_value(4, false)
+					set_collision_layer_value(4, false)
+					velocity = jump_velocity_ledge
+					state = State.JUMP
+	else:
+		velocity = Vector2.ZERO
 
 
 func control_inventory() -> void:
@@ -396,20 +402,12 @@ func control_physical() -> void:
 
 func control_walk_stairs():
 	var direction := Input.get_axis("left", "right")
-	var tile = owner.tilemap.get_cell_tile_data(owner.tilemap.local_to_map(owner.tilemap.to_local(ground_raycast.get_collision_point())))
-
+	var tile = owner.tilemap.get_cell_tile_data(get_tile_location(ground_raycast))
 	
 	velocity.x = lerp(velocity.x, direction * speed* 0.5, 0.1)
 	velocity.y = velocity.x * jump_direction
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
+	apply_facing()
 	
 	if ground_raycast.is_colliding() and tile != null:
 		if tile.get_custom_data("type") == 0:
@@ -434,20 +432,12 @@ func control_walk_stairs():
 
 func control_run_stairs():
 	var direction := Input.get_axis("left", "right")
-	var tile = owner.tilemap.get_cell_tile_data(owner.tilemap.local_to_map(owner.tilemap.to_local(ground_raycast.get_collision_point())))
-
+	var tile = owner.tilemap.get_cell_tile_data(get_tile_location(ground_raycast))
 	
 	velocity.x = lerp(velocity.x, direction * speed * 0.75, 0.1)
 	velocity.y = velocity.x * jump_direction
 	
-	if velocity.x > 0:
-		sprite.flip_h = false
-		climb_raycast.position.x = 32
-		climb_raycast.scale.x = 1
-	else:
-		sprite.flip_h = true
-		climb_raycast.position.x = -32
-		climb_raycast.scale.x = -1
+	apply_facing()
 		
 	if ground_raycast.is_colliding() and tile != null:
 		if tile.get_custom_data("type") == 0:
@@ -471,12 +461,12 @@ func control_run_stairs():
 
 
 func ledge_behavior():
+	var destination: Vector2
+	var tween = get_tree().create_tween()
 	if climb_raycast.is_colliding():
 		var cell = get_tile_location(climb_raycast)
 		var tile = climb_raycast.get_collider().get_cell_tile_data(cell)
 		var type = tile.get_custom_data("type")
-		var tween = get_tree().create_tween()
-		var destination: Vector2
 		match type:
 			Ledge.FLOOR:
 				velocity = Vector2.ZERO
@@ -490,15 +480,25 @@ func ledge_behavior():
 				jump_direction = tile.get_custom_data("side").x
 				destination = tile_global - Vector2(20* -jump_direction, -25)
 				state = State.LEDGE_BLOCK_UNCLIMB
-			Ledge.LINE:
-				velocity = Vector2.ZERO
-				destination = climb_raycast.get_collision_point() - Vector2(90 * look_direction, -64) + Vector2(velocity.x*0.5, 0)
-				action_timer.wait_time = 1.0
-				state = State.LEDGE_LINE
-			Ledge.LADDER:
-				velocity = Vector2.ZERO
-				action_timer.wait_time = 0.5
-				state = State.LEDGE_LADDER
+			
+	if line_raycast.is_colliding():
+		var cell = get_tile_location(climb_raycast)
+		var tile = climb_raycast.get_collider().get_cell_tile_data(cell)
+		var type = tile.get_custom_data("type")
+		if type == Ledge.LINE:
+			velocity = Vector2.ZERO
+			destination = climb_raycast.get_collision_point() - Vector2(0, -64) + Vector2(velocity.x*0.5, 0)
+			action_timer.wait_time = 1.0
+			state = State.LEDGE_LINE
+	if area.has_overlapping_areas():
+		if area.get_overlapping_areas()[0].is_in_group("ladder"):
+			velocity = Vector2.ZERO
+			destination.y = global_position.y
+			destination.x = area.get_overlapping_areas()[0].global_position.x + 10
+			print(area.get_overlapping_areas()[0])
+			action_timer.wait_time = 0.5
+			state = State.LEDGE_LADDER
+	if destination != Vector2.ZERO:
 		tween.tween_property(
 			self,
 			"global_position",
@@ -553,4 +553,17 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 func get_tile_location(collider: RayCast2D):
 	return collider.get_collider().get_coords_for_body_rid(collider.get_collider_rid())
-	
+
+
+func apply_facing():
+	if velocity.x > 0:
+		sprite.flip_h = false
+		climb_raycast.position.x = 32
+		climb_raycast.scale.x = 1
+		look_direction = 1
+		return
+	if velocity.x < 0:
+		sprite.flip_h = true
+		climb_raycast.position.x = -32
+		climb_raycast.scale.x = -1
+		look_direction = -1
